@@ -1,13 +1,12 @@
-# ATELIER — Étape 4 : le Service. Solution dans le livret (section 4).
 apiVersion: v1
 kind: Service
 metadata:
   name: meetup-app
 spec:
-  type: NodePort
+  type: NodePort # accessible depuis ton PC
   selector:
-    app: TODO            # quels pods reçoivent le trafic ?
+    app: meetup-app # vise les pods portant ce label
   ports:
-    - port: 80
-      targetPort: TODO   # le port du conteneur
-      nodePort: 30080
+    - port: 80 # port du Service
+      targetPort: 8000 # port de l'application
+      nodePort: 30080 # port ouvert sur le cluster
